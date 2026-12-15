@@ -222,7 +222,7 @@
     if (expectedPass !== cleanPass) {
       return {
         success: false,
-        error: 'Password incorrect. Tap your saved account badge above to autofill the correct password.'
+        error: 'That password doesn’t look right. If you’re using a demo account, tap a saved account badge above to fill it in.'
       };
     }
 
@@ -235,10 +235,10 @@
     if (!validateEmail(cleanEmail)) {
       return { success: false, error: 'Please enter a valid email address.' };
     }
-    // Simulation
+    // Prototype: no real email is sent yet.
     return {
       success: true,
-      message: `Password reset instructions have been dispatched to ${cleanEmail}. (Simulation)`
+      message: `If an account exists for ${cleanEmail}, we’ll send reset instructions once email is connected. For now, this is just a prototype flow.`
     };
   }
 
@@ -496,7 +496,7 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Account Created! Initializing...';
+        submitBtn.textContent = 'Creating your account...';
 
         // Automatically remember new user's credentials
         setRememberedLogin(emailInput.value.trim(), passInput.value.trim());
@@ -506,7 +506,7 @@
           submitBtn.textContent = 'Create Account';
           signupForm.reset();
           window.closeAuthModal();
-          showToast(`Welcome to Zoq, ${result.user.name}! Let's set up your profile.`);
+          showToast(`Welcome to Zoq, ${result.user.name.split(' ')[0]}! Let’s set up your profile.`);
           if (typeof window.startZoqOnboarding === 'function') {
             window.startZoqOnboarding(result.user);
           }
@@ -552,13 +552,13 @@
         // ===================================================================
         if (!result.user.isOnboarded) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Verifying... Resuming onboarding';
+          submitBtn.textContent = 'Signing you in...';
           setTimeout(() => {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Log In';
             loginForm.reset();
             window.closeAuthModal();
-            showToast(`Welcome back, ${result.user.name}! Please complete your onboarding setup.`);
+            showToast(`Welcome back, ${result.user.name}! Let’s finish setting up your profile.`);
             if (typeof window.startZoqOnboarding === 'function') {
               window.startZoqOnboarding(result.user);
             }
@@ -567,7 +567,7 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Entering Dashboard...';
+        submitBtn.textContent = 'Taking you to your dashboard...';
 
         // Immediately route straight to dashboard if already onboarded
         window.location.href = 'dashboard.html';
@@ -603,7 +603,7 @@
           alertBox.className = 'auth-alert auth-alert-success';
           alertBox.style.display = 'block';
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Reset Instructions';
+          submitBtn.textContent = 'Preview Reset Flow';
           emailInput.value = '';
         }, 600);
       });
@@ -655,7 +655,7 @@
         const name = user ? user.name : 'User';
         clearSession();
         if (userDropdown) userDropdown.classList.remove('active');
-        showToast(`Signed out. See you soon, ${name}!`);
+        showToast(`See you soon, ${name.split(' ')[0]}!`);
       });
     }
 

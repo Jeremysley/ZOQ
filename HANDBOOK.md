@@ -27,29 +27,8 @@
 - [10 — What We’re Building Now](#10--what-were-building-now)
 - [11 — Zoq Product Philosophy](#11--zoq-product-philosophy)
 - [12 — Technology & Architecture](#12--technology--architecture)
-- [13 — The Zoq Team](#13--the-zoq-team)
-- [14 — Team Roles & Responsibilities](#14--team-roles--responsibilities)
-- [15 — How We Work](#15--how-we-work)
-- [16 — Communication Guidelines](#16--communication-guidelines)
-- [17 — Slack: Our Team Headquarters](#17--slack-our-team-headquarters)
-- [18 — GitHub & Code Collaboration](#18--github--code-collaboration)
-- [19 — Product Development Workflow](#19--product-development-workflow)
-- [20 — Contribution Guidelines](#20--contribution-guidelines)
-- [21 — Design Guidelines](#21--design-guidelines)
-- [22 — Engineering Guidelines](#22--engineering-guidelines)
-- [23 — Research & Innovation](#23--research--innovation)
-- [24 — Product Testing & Quality](#24--product-testing--quality)
-- [25 — Security & Confidentiality](#25--security--confidentiality)
-- [26 — Decision Making](#26--decision-making)
-- [27 — Meetings & Team Rhythm](#27--meetings--team-rhythm)
-- [28 — Zoq Culture](#28--zoq-culture)
-- [29 — Code of Conduct](#29--code-of-conduct)
-- [30 — Zoq Roadmap](#30--zoq-roadmap)
-- [31 — New Member Onboarding](#31--new-member-onboarding)
-- [32 — Your First 7 Days at Zoq](#32--your-first-7-days-at-zoq)
-- [33 — Zoq Glossary](#33--zoq-glossary)
-- [34 — Important Resources](#34--important-resources)
-- [35 — Final Word](#35--final-word)
+- [13 — Team, Workflow & Culture Highlights](#13--team-workflow--culture-highlights)
+- [14 — Zoq Roadmap](#14--zoq-roadmap)
 - [Zoq Manifesto](#zoq-manifesto)
 
 ---
@@ -237,7 +216,7 @@ User $\to$ HTML $\to$ CSS $\to$ JavaScript $\to$ LocalStorage
 
 ---
 
-## 13 — 29 — Team, Workflow & Culture Highlights
+## 13 — Team, Workflow & Culture Highlights
 - **Workflow:** IDEA $\to$ RESEARCH $\to$ DEFINE $\to$ DESIGN $\to$ BUILD $\to$ TEST $\to$ REVIEW $\to$ RELEASE $\to$ LEARN
 - **Design:** Simple, Modern, Human, Consistent, Responsive, Accessible.
 - **Engineering:** Maintainable code, avoid duplication, handle errors, validate input, security first.
@@ -245,7 +224,7 @@ User $\to$ HTML $\to$ CSS $\to$ JavaScript $\to$ LocalStorage
 
 ---
 
-## 30 — Zoq Roadmap
+## 14 — Zoq Roadmap
 
 - **PHASE 1 — FOUNDATION:** Branding, landing page, authentication UX, profiles, dashboard, feed, connections, notifications, search, and basic social interactions. (*Status: Prototype / MVP development.*)
 - **PHASE 2 — REAL BACKEND:** Production database, real authentication, user accounts, persistent posts and profiles, connections, notifications, media uploads.

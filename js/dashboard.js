@@ -1034,7 +1034,7 @@
     }
 
     if (notifs.length === 0) {
-      list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">No new notifications</div>';
+      list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">You\'re all caught up. New activity will show up here.</div>';
       return;
     }
 
@@ -1264,7 +1264,6 @@
           searchInput.focus();
         }
       });
-    }
 
       // Search filtering
       searchInput.addEventListener('input', (e) => {
@@ -1275,7 +1274,7 @@
           return;
         }
 
-        const filtered = posts.filter(p => 
+        const filtered = posts.filter(p =>
           p.content.toLowerCase().includes(query) ||
           p.author.name.toLowerCase().includes(query) ||
           p.type.toLowerCase().includes(query) ||
@@ -1302,7 +1301,7 @@
         setTimeout(() => {
           refreshBtn.classList.remove('spinning');
           renderFeedStream();
-          showToast('Feed refreshed with latest network activity!');
+          showToast('Your feed is up to date.');
         }, 450);
       });
     }
