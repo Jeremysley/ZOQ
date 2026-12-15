@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Builder Profile • ZOQ Ecosystem</title>
+  <meta name="description" content="Proof-of-Craft People Profile on Zoq — Where Tech Minds Meet Before They Build the Future.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/messages.css">
+</head>
+<body>
+  <div class="profile-page-wrapper">
+    <!-- Sticky Glassmorphic Site Header -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="logo" aria-label="Back to ZOQ Home">
+          <span class="logo-badge">Z</span>
+          <span>ZOQ</span>
+        </a>
+
+        <nav aria-label="Breadcrumb Navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="connections.html">Network</a></li>
+            <li><a href="index.html">← Back to Ecosystem</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#opportunities">Opportunities</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 0.85rem;">
+          <!-- Global Search Trigger -->
+          <button class="nav-icon-btn global-search-trigger" aria-label="Search network and ecosystem (Press /)" title="Search (Press / or Cmd+K)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <!-- Notification Bell -->
+          <div style="position: relative;">
+            <button type="button" id="dashBellBtn" class="zoq-bell-btn" aria-label="Notifications menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span id="dashBellBadge" class="zoq-bell-badge">0</span>
+            </button>
+          </div>
+
+          <!-- Theme Toggle Switch -->
+          <button class="theme-toggle-btn" aria-label="Toggle theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <a href="connections.html" class="btn btn-outline btn-sm">Explore Network</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Profile Content Area -->
+    <main class="profile-main-container">
+      <!-- 1. Profile Header Card -->
+      <section class="profile-header-card" aria-label="Profile Header">
+        <div id="profileCoverBanner" class="profile-cover-banner">
+          <div class="profile-cover-overlay"></div>
+          <button type="button" id="editCoverBtn" class="cover-edit-btn" aria-label="Change cover banner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>Change Cover</span>
+          </button>
+          <input type="file" id="coverPhotoInput" accept="image/*" class="visually-hidden">
+        </div>
+
+        <div class="profile-header-content">
+          <div class="profile-identity-strip">
+            <div class="avatar-and-names">
+              <div id="profileAvatarBox" class="profile-avatar-box">
+                <!-- Avatar image/initials inserted dynamically -->
+              </div>
+              <div class="profile-name-cluster">
+                <div class="profile-display-name-row">
+                  <h1 id="profileDisplayName" class="profile-display-name">Builder</h1>
+                  <svg class="profile-verified-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" title="Verified Proof-of-Craft">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
+                  <span id="profileRoleBadge" class="profile-role-badge">Developer</span>
+                </div>
+                <p id="profileHandle" class="profile-handle">@builder</p>
+              </div>
+            </div>
+
+            <!-- Profile Action Controls -->
+            <div id="profileActionsStrip" class="profile-actions-strip">
+              <!-- Rendered dynamically for Owner vs Visitor -->
+            </div>
+          </div>
+
+          <!-- Metadata Info Row -->
+          <div class="profile-meta-row">
+            <div class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span id="profileLocation">Remote / Worldwide</span>
+            </div>
+            <div class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <a id="profileWebsite" href="#" target="_blank" rel="noopener">zoq.network</a>
+            </div>
+            <div class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span id="profileJoined">Joined Founding Cohort</span>
+            </div>
+          </div>
+
+          <!-- Stats Metric Strip -->
+          <div class="profile-stats-grid">
+            <div class="stat-metric-card">
+              <span id="metricConnections" class="stat-metric-number">148</span>
+              <span class="stat-metric-label">Connections</span>
+            </div>
+            <div class="stat-metric-card">
+              <span id="metricProjects" class="stat-metric-number">3</span>
+              <span class="stat-metric-label">Active Projects</span>
+            </div>
+            <div class="stat-metric-card">
+              <span id="metricCollabs" class="stat-metric-number">12</span>
+              <span class="stat-metric-label">Collaborations</span>
+            </div>
+            <div class="stat-metric-card">
+              <span id="metricImpact" class="stat-metric-number">98</span>
+              <span class="stat-metric-label">Craft Score</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Profile Content Grid (Sidebar + Main Column) -->
+      <div class="profile-content-grid">
+        <!-- Left Sidebar -->
+        <aside class="profile-sidebar">
+          <!-- Bio Statement -->
+          <div class="sidebar-section-card">
+            <div class="sidebar-card-title">About & Philosophy</div>
+            <p id="profileBioText" class="profile-bio-text">
+              Building next-generation open technologies and connecting with fellow minds before building the future.
+            </p>
+          </div>
+
+          <!-- What I'm Looking For -->
+          <div class="sidebar-section-card">
+            <div class="sidebar-card-title">Looking For</div>
+            <div id="profileLookingForList" class="looking-for-pills"></div>
+          </div>
+
+          <!-- Skills -->
+          <div class="sidebar-section-card">
+            <div class="sidebar-card-title">Core Skills</div>
+            <div id="profileSkillsCluster" class="skills-tags-cluster"></div>
+          </div>
+
+          <!-- Interests -->
+          <div class="sidebar-section-card">
+            <div class="sidebar-card-title">Interests & Domains</div>
+            <div id="profileInterestsCluster" class="interests-tags-cluster"></div>
+          </div>
+
+          <!-- Connections Preview -->
+          <div class="sidebar-section-card">
+            <div class="sidebar-card-title">
+              <span>Network Connections</span>
+              <span class="badge badge-sm">Active</span>
+            </div>
+            <div id="connectionsPreviewGrid" class="connections-preview-grid"></div>
+            <button type="button" id="viewAllConnectionsBtn" class="view-all-connections-btn">
+              View All Connections (148)
+            </button>
+          </div>
+
+          <!-- Share / Profile URL Concept -->
+          <div class="profile-share-box">
+            <div class="share-box-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              <span>Share Profile Concept</span>
+            </div>
+            <div class="share-box-url">
+              <input type="text" id="profileShareUrlInput" readonly class="share-url-input" value="https://zoq.network/@builder">
+              <button type="button" id="copyShareUrlBtn" class="copy-url-icon-btn" title="Copy profile URL to clipboard">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Column -->
+        <div class="profile-main">
+          <!-- Projects Section -->
+          <section class="main-section-card" aria-label="Projects Showcase">
+            <div class="section-header-bar">
+              <div class="section-title-group">
+                <h2>Projects & Launches</h2>
+                <p>Initiatives and prototypes engineered on the Zoq ecosystem.</p>
+              </div>
+              <button type="button" id="addProjectBtn" class="btn btn-outline btn-sm">
+                + Add Project
+              </button>
+            </div>
+
+            <div id="projectsPortfolioList" class="projects-portfolio-list">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <!-- Experience Section -->
+          <section class="main-section-card" aria-label="Experience & Background">
+            <div class="section-header-bar">
+              <div class="section-title-group">
+                <h2>Proof of Work & Experience</h2>
+                <p>Career milestones, open-source ventures, and technical leadership.</p>
+              </div>
+              <button type="button" id="addExperienceBtn" class="btn btn-glass btn-sm">
+                + Add Experience
+              </button>
+            </div>
+
+            <div id="experienceTimeline" class="experience-timeline">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-bottom">
+          <p>© 2026 Zoq. Where Tech Minds Meet Before They Build the Future.</p>
+          <div class="footer-bottom-links">
+            <a href="index.html#problem">The Problem</a>
+            <a href="index.html#ecosystem">Ecosystem</a>
+            <a href="index.html#how-it-works">How It Works</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: EDIT PROFILE
+       ========================================================================= -->
+  <div id="editProfileModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-edit-dialog">
+      <div class="modal-header">
+        <div class="modal-header-brand">
+          <span class="logo-badge">Z</span>
+          <span id="editProfileModalTitle">Edit People Profile</span>
+        </div>
+        <button type="button" id="editProfileCloseBtn" class="modal-close" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="editProfileForm" class="edit-form-grid" novalidate>
+        <div class="edit-two-col">
+          <div>
+            <label for="editNameInput" class="modal-label">Full Name</label>
+            <input type="text" id="editNameInput" required class="modal-input">
+          </div>
+          <div>
+            <label for="editUsernameInput" class="modal-label">Username</label>
+            <input type="text" id="editUsernameInput" required class="modal-input">
+          </div>
+        </div>
+
+        <div class="edit-two-col">
+          <div>
+            <label for="editRoleSelect" class="modal-label">Primary Role</label>
+            <select id="editRoleSelect" class="modal-input modal-select">
+              <option value="Developer">Developer</option>
+              <option value="Designer">Designer</option>
+              <option value="Founder">Founder</option>
+              <option value="Student">Student</option>
+              <option value="Researcher">Researcher</option>
+              <option value="Creator">Creator</option>
+              <option value="Tech Enthusiast">Tech Enthusiast</option>
+            </select>
+          </div>
+          <div>
+            <label for="editLocationInput" class="modal-label">Location</label>
+            <input type="text" id="editLocationInput" placeholder="San Francisco, CA / Remote" class="modal-input">
+          </div>
+        </div>
+
+        <div>
+          <label for="editWebsiteInput" class="modal-label">Website / Portfolio / GitHub</label>
+          <input type="url" id="editWebsiteInput" placeholder="https://github.com/username" class="modal-input">
+        </div>
+
+        <div>
+          <label for="editBioInput" class="modal-label">Short Bio / Statement</label>
+          <textarea id="editBioInput" rows="3" class="modal-input" placeholder="What are you passionate about building?"></textarea>
+        </div>
+
+        <div>
+          <label for="editSkillsInput" class="modal-label">Skills (Comma-separated)</label>
+          <input type="text" id="editSkillsInput" placeholder="TypeScript, React, Rust, UI/UX, Python" class="modal-input">
+        </div>
+
+        <div>
+          <label for="editInterestsInput" class="modal-label">Interests (Comma-separated)</label>
+          <input type="text" id="editInterestsInput" placeholder="Artificial Intelligence, Distributed Systems, Web3" class="modal-input">
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: ADD PROJECT
+       ========================================================================= -->
+  <div id="addProjectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addProjModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-brand">
+          <span class="logo-badge">Z</span>
+          <span id="addProjModalTitle">Add Project to Showcase</span>
+        </div>
+        <button type="button" id="addProjCloseBtn" class="modal-close" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="newProjectForm" class="edit-form-grid" novalidate>
+        <div class="edit-two-col">
+          <div>
+            <label for="newProjTitle" class="modal-label">Project Title</label>
+            <input type="text" id="newProjTitle" required placeholder="Project Name" class="modal-input">
+          </div>
+          <div>
+            <label for="newProjStage" class="modal-label">Stage</label>
+            <select id="newProjStage" class="modal-input modal-select">
+              <option value="Concept">Concept</option>
+              <option value="In Development" selected>In Development</option>
+              <option value="Live">Live</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="newProjDesc" class="modal-label">Description</label>
+          <textarea id="newProjDesc" required rows="2" placeholder="What problem does this project solve?" class="modal-input"></textarea>
+        </div>
+
+        <div>
+          <label for="newProjTech" class="modal-label">Tech Stack (Comma-separated)</label>
+          <input type="text" id="newProjTech" placeholder="React, Node.js, PyTorch, Docker" class="modal-input">
+        </div>
+
+        <div>
+          <label for="newProjLink" class="modal-label">Live Link / Repository URL</label>
+          <input type="url" id="newProjLink" placeholder="https://github.com/..." class="modal-input">
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="submit" class="btn btn-primary">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: ADD EXPERIENCE
+       ========================================================================= -->
+  <div id="addExperienceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addExpModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-brand">
+          <span class="logo-badge">Z</span>
+          <span id="addExpModalTitle">Add Proof of Work Experience</span>
+        </div>
+        <button type="button" id="addExpCloseBtn" class="modal-close" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="newExperienceForm" class="edit-form-grid" novalidate>
+        <div class="edit-two-col">
+          <div>
+            <label for="newExpRole" class="modal-label">Role Title</label>
+            <input type="text" id="newExpRole" required placeholder="Senior Frontend Engineer" class="modal-input">
+          </div>
+          <div>
+            <label for="newExpCompany" class="modal-label">Organization / Initiative</label>
+            <input type="text" id="newExpCompany" required placeholder="Vercel or Open Source" class="modal-input">
+          </div>
+        </div>
+
+        <div>
+          <label for="newExpPeriod" class="modal-label">Period / Duration</label>
+          <input type="text" id="newExpPeriod" placeholder="2023 — Present" class="modal-input">
+        </div>
+
+        <div>
+          <label for="newExpDesc" class="modal-label">Impact & Achievements</label>
+          <textarea id="newExpDesc" rows="3" placeholder="Key technical challenges solved..." class="modal-input"></textarea>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="submit" class="btn btn-primary">Save Experience</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CONNECTIONS DIRECTORY
+       ========================================================================= -->
+  <div id="connectionsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="connModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-brand">
+          <span class="logo-badge">Z</span>
+          <span id="connModalTitle">Network Connections (148)</span>
+        </div>
+        <button type="button" id="connModalCloseBtn" class="modal-close" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem; max-height: 60vh; overflow-y: auto;">
+        <div id="connectionsFullList" class="connections-full-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer" style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Manage requests & discover builders</span>
+        <a href="connections.html" class="btn btn-primary btn-sm">Open Network Hub →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="zoqToast" class="zoq-toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/connections.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

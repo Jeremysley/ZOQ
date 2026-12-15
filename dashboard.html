@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard • ZOQ Ecosystem</title>
+  <meta name="description" content="Logged-in Home Dashboard for the ZOQ Network — Feed, Projects, People, Collaborations, and Ecosystem Pulse.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/stories.css">
+  <link rel="stylesheet" href="css/messages.css">
+  
+  <!-- Theme Init Script (prevents theme flicker) -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <!-- Sticky App Header -->
+    <header class="dash-header">
+      <div class="dash-header-container">
+        <!-- Nav Left: Brand & Search -->
+        <div class="dash-nav-left">
+          <a href="index.html" class="logo" aria-label="ZOQ Network Home">
+            <span class="logo-badge">Z</span>
+            <span>ZOQ</span>
+          </a>
+
+          <!-- Quick Search Bar with '/' Shortcut -->
+          <div class="dash-search-wrap">
+            <svg class="dash-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="dashSearchInput" class="dash-search-input" placeholder="Search posts, builders, tags..." aria-label="Search posts and builders">
+            <kbd class="dash-search-kbd">/</kbd>
+          </div>
+
+          <!-- Navigation Links -->
+          <nav aria-label="Primary App Navigation">
+            <ul class="dash-nav-links">
+              <li><a href="dashboard.html" class="dash-nav-link active">Feed</a></li>
+              <li><a href="connections.html" class="dash-nav-link">Network</a></li>
+              <li><a href="index.html#projects" class="dash-nav-link">Projects</a></li>
+              <li><a href="index.html#ecosystem" class="dash-nav-link">Ecosystem</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Nav Right: Notifications, Theme Switch, Avatar -->
+        <div class="dash-nav-right">
+          <!-- Notification Bell -->
+          <button type="button" id="dashBellBtn" class="dash-bell-btn" aria-label="Notifications menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="dashBellBadge" class="dash-bell-badge">3</span>
+          </button>
+
+          <!-- Notifications Flyout Tray -->
+          <div id="notificationsFlyout" class="notifications-flyout" role="dialog" aria-label="Notifications">
+            <div class="notif-header">
+              <h4>Notifications</h4>
+              <button type="button" id="notifMarkReadBtn" class="notif-mark-read-btn">Mark all read</button>
+            </div>
+            <div id="notifList" class="notif-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Theme Toggle Switch -->
+          <button class="theme-toggle-btn" aria-label="Toggle theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <!-- Profile Nav Avatar -->
+          <a href="profile.html" id="dashNavAvatar" class="composer-avatar" title="View Profile" aria-label="View Profile">
+            <!-- Rendered dynamically -->
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Container -->
+    <main class="dash-main-container">
+      <!-- =====================================================================
+           LEFT COLUMN: Profile Summary & Quick Actions
+           ===================================================================== -->
+      <aside class="dash-left-col" aria-label="User Profile and Shortcuts">
+        <!-- 1. Profile Summary Card -->
+        <section class="profile-summary-card">
+          <div class="summary-cover"></div>
+          <div class="summary-body">
+            <div id="dashSummaryAvatar" class="summary-avatar-wrap">
+              <!-- Rendered dynamically -->
+            </div>
+            <h3 id="dashSummaryName" class="summary-name">Elena Rostova</h3>
+            <p id="dashSummaryHandle" class="summary-handle">@elena_rostova</p>
+            <p id="dashSummaryBio" class="summary-bio">Product architect & design systems lead. Crafting intuitive developer interfaces.</p>
+            
+            <div class="summary-stats-strip">
+              <div>
+                <span id="dashStatConn" class="summary-stat-val">148</span>
+                <span class="summary-stat-lbl">Connections</span>
+              </div>
+              <div>
+                <span id="dashStatProj" class="summary-stat-val">3</span>
+                <span class="summary-stat-lbl">Projects</span>
+              </div>
+              <div>
+                <span id="dashStatCraft" class="summary-stat-val">98</span>
+                <span class="summary-stat-lbl">Impact</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+              <a id="dashSummaryProfileLink" href="profile.html" class="summary-profile-link" style="margin-top: 0;">
+                View Full Profile →
+              </a>
+              <button type="button" id="dashLogoutBtn" style="background: none; border: none; color: var(--text-muted); font-size: 0.75rem; cursor: pointer; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); transition: color var(--transition-fast);">
+                Log Out
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Quick Actions Card -->
+        <section class="quick-actions-card">
+          <h4 class="quick-actions-title">Quick Actions</h4>
+          <div class="quick-actions-list">
+            <button type="button" id="actionLaunchProj" class="quick-action-btn">
+              <span>🚀</span>
+              <span>Launch Project</span>
+            </button>
+            <button type="button" id="actionPostIdea" class="quick-action-btn">
+              <span>💡</span>
+              <span>Post Idea</span>
+            </button>
+            <button type="button" id="actionReqCollab" class="quick-action-btn">
+              <span>🤝</span>
+              <span>Request Collaborator</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- =====================================================================
+           CENTER COLUMN: Feed Composer, Filters, & Stream
+           ===================================================================== -->
+      <section class="dash-center-col" aria-label="Ecosystem Activity Feed">
+        <!-- 0. Builder Updates & Stories Reel -->
+        <section id="feedStoriesTrack" class="stories-reel-container" aria-label="Builder Updates & Stories"></section>
+
+        <!-- 1. Post Composer -->
+        <div class="feed-composer-card">
+          <form id="dashComposerForm">
+            <div class="composer-top-row">
+              <div id="dashComposerAvatar" class="composer-avatar">
+                <!-- Rendered dynamically -->
+              </div>
+              <textarea id="dashComposerInput" class="composer-input" placeholder="Share a milestone, technical breakdown, or collaboration request..." rows="2" required></textarea>
+            </div>
+
+            <!-- Image Attachment Preview Box -->
+            <div id="composerImagePreviewWrap" class="composer-image-preview-wrap">
+              <img id="composerImagePreview" src="" alt="Attached media preview">
+              <button type="button" id="composerRemoveImgBtn" class="composer-remove-img-btn" aria-label="Remove image">&times;</button>
+            </div>
+
+            <div class="composer-footer">
+              <div class="composer-tags-group">
+                <button type="button" id="composerAttachImgBtn" class="composer-media-btn" aria-label="Attach image">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span>Photo / Image</span>
+                </button>
+                <input type="file" id="composerImageInput" accept="image/*" class="visually-hidden">
+
+                <button type="button" class="composer-tag-chip active" data-tag="Milestone">🎯 Milestone</button>
+                <button type="button" class="composer-tag-chip" data-tag="Collaboration">🤝 Collaboration</button>
+                <button type="button" class="composer-tag-chip" data-tag="Idea">💡 Idea</button>
+              </div>
+              <button type="submit" id="dashComposerSubmitBtn" class="btn btn-primary btn-sm">Publish</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Feed Stream Header & Live Controls -->
+        <div class="feed-header-controls">
+          <div class="feed-live-indicator">
+            <span class="feed-pulse-dot"></span>
+            <span>Ecosystem Stream</span>
+          </div>
+          <div class="feed-action-btn-group">
+            <button type="button" id="dashRefreshFeedBtn" class="feed-refresh-btn" title="Refresh activity stream">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Refresh</span>
+            </button>
+            <button type="button" id="dashSimulateErrorBtn" class="feed-refresh-btn" title="Test error & recovery states" style="opacity: 0.65; font-size: 0.7rem;">
+              <span>⚡ QA Test Error</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Feed Filter Bar -->
+        <div class="feed-filter-bar" role="tablist" aria-label="Filter activity feed">
+          <button type="button" class="feed-filter-pill active" data-filter="All">All Updates</button>
+          <button type="button" class="feed-filter-pill" data-filter="Milestones">🎯 Milestones</button>
+          <button type="button" class="feed-filter-pill" data-filter="Project Updates">🚀 Projects</button>
+          <button type="button" class="feed-filter-pill" data-filter="Collaboration Requests">🤝 Collaborations</button>
+        </div>
+
+        <!-- 3. Feed Activity Stream List -->
+        <div id="feedStreamList" class="feed-stream-list" aria-live="polite">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           RIGHT COLUMN: Suggested People & Suggested Projects
+           ===================================================================== -->
+      <aside class="dash-right-col" aria-label="Suggestions and Ecosystem Pulse">
+        <!-- 1. Suggested People Widget -->
+        <section class="sidebar-widget-card">
+          <div class="widget-card-header">
+            <h4 class="widget-card-title">Suggested People</h4>
+          </div>
+          <div id="suggestedPeopleList" class="suggested-people-stack">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- 2. Suggested Projects Widget -->
+        <section class="sidebar-widget-card">
+          <div class="widget-card-header">
+            <h4 class="widget-card-title">Suggested Projects</h4>
+          </div>
+          <div id="suggestedProjectsList" class="suggested-projects-stack">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- 3. Ecosystem Pulse Widget -->
+        <section class="sidebar-widget-card">
+          <div class="widget-card-header">
+            <h4 class="widget-card-title">Ecosystem Pulse</h4>
+          </div>
+          <div class="pulse-tags-cluster">
+            <button type="button" class="pulse-tag">#WebGPU</button>
+            <button type="button" class="pulse-tag">#ZeroKnowledge</button>
+            <button type="button" class="pulse-tag">#DecentralizedAI</button>
+            <button type="button" class="pulse-tag">#DesignTokens</button>
+            <button type="button" class="pulse-tag">#Grants2026</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Launch Project Quick Modal -->
+    <div id="dashAddProjectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dashAddProjTitle">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="dashAddProjTitle" class="modal-title">🚀 Launch New Project</h3>
+          <button type="button" id="dashAddProjCloseBtn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="dashNewProjectForm" class="modal-body">
+          <div class="form-group">
+            <label for="dashProjTitle" class="form-label">Project Title</label>
+            <input type="text" id="dashProjTitle" class="form-input" placeholder="e.g. HyperGraph Engine" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dashProjStage" class="form-label">Development Stage</label>
+            <select id="dashProjStage" class="form-input">
+              <option value="Idea">Idea</option>
+              <option value="MVP" selected>MVP</option>
+              <option value="In Dev">In Development</option>
+              <option value="Live">Live</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dashProjDesc" class="form-label">Brief Description</label>
+            <textarea id="dashProjDesc" class="form-input" rows="3" placeholder="What does this project solve, and what kind of collaborators are you seeking?" required></textarea>
+          </div>
+
+          <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('dashAddProjectModal').classList.remove('active')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish to Network</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Image Lightbox Zoom Modal -->
+    <div id="feedLightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <div class="lightbox-content">
+        <button type="button" id="lightboxCloseBtn" class="lightbox-close-btn" aria-label="Close image preview">&times;</button>
+        <img id="lightboxImage" src="" alt="Enlarged media preview">
+      </div>
+    </div>
+
+    <!-- Global Toast Notification Container -->
+    <div id="zoqToast" class="zoq-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/connections.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

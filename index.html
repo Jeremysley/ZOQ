@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOQ — Where Tech Minds Meet Before They Build the Future</title>
+  <meta name="description" content="Zoq is a global technology-focused social and collaboration ecosystem connecting developers, designers, founders, and researchers to build the future together.">
+  
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/search.css">
+  
+  <!-- Theme Init Script (prevents theme flicker) -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Ambient Gradients & Background Grid -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       STAGE 1: NAVBAR
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="Zoq Home">
+        <span class="logo-badge">Z</span>
+        <span>ZOQ</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#ecosystem">Ecosystem</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#audience">Who It's For</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#opportunities">Opportunities</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Global Search Trigger -->
+        <button class="nav-icon-btn global-search-trigger" aria-label="Search network and ecosystem (Press /)" title="Search (Press / or Cmd+K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle Switch -->
+        <button class="theme-toggle-btn" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Guest Actions (Logged Out) -->
+        <div id="navGuestActions">
+          <button class="btn btn-glass btn-sm open-login-modal">Sign In</button>
+          <button class="btn btn-primary btn-sm open-join-modal">Join Zoq</button>
+        </div>
+
+        <!-- User Actions (Logged In Session) -->
+        <div id="navUserActions" style="display: none; align-items: center; gap: 0.65rem;">
+          <a href="dashboard.html" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; text-decoration: none;">
+            <span>Dashboard</span>
+            <span>→</span>
+          </a>
+
+          <div id="navUserTrigger" class="nav-user-pill" role="button" tabindex="0" aria-label="User profile menu">
+            <div id="navUserAvatar" class="avatar-initials avatar-bg-indigo">ER</div>
+            <div class="nav-user-info">
+              <span id="navUserName" class="nav-user-name">Elena Rostova</span>
+              <span id="navUserCraft" class="nav-user-craft">Designer</span>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <div id="navUserDropdown" class="nav-user-dropdown" role="menu">
+            <div class="nav-dropdown-header">
+              <div id="dropdownUserName" class="nav-dropdown-user-name">Elena Rostova</div>
+              <div id="dropdownUserEmail" class="nav-dropdown-user-email">demo@zoq.network</div>
+            </div>
+            <a href="dashboard.html" id="navDashboardBtn" class="nav-dropdown-item" style="text-decoration: none; color: inherit;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <span>Dashboard</span>
+            </a>
+            <a href="connections.html" id="navConnectionsBtn" class="nav-dropdown-item" style="text-decoration: none; color: inherit;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Network & Connections</span>
+            </a>
+            <button type="button" id="navViewProfileBtn" class="nav-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>View Profile</span>
+            </button>
+            <button type="button" id="navEditProfileBtn" class="nav-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              <span>Edit Profile</span>
+            </button>
+            <button type="button" id="navLogoutBtn" class="nav-dropdown-item nav-dropdown-logout">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>Log Out</span>
+            </button>
+          </div>
+        </div>
+        
+        <button class="mobile-nav-toggle" aria-label="Open mobile menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       STAGE 2: HERO
+       ========================================================================= -->
+  <section class="hero-section">
+    <div class="container hero-inner">
+      <div class="hero-badge-wrap">
+        <span class="badge badge-pulse">v1.0 Founding Team Edition • Where Tech Minds Meet</span>
+      </div>
+
+      <h1 class="hero-title">
+        Where Tech Minds Meet Before They <span class="gradient-accent">Build the Future.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Zoq is the global technology ecosystem where developers, designers, founders, and researchers don't just connect—they turn <em>“That’s interesting”</em> into <em>“Let’s build it.”</em>
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn btn-primary btn-lg open-join-modal">
+          Join the Network
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+        <a href="#product-visual" class="btn btn-secondary btn-lg">
+          Explore Platform
+        </a>
+      </div>
+
+      <div class="hero-proof">
+        <div class="avatar-stack">
+          <div class="avatar-initials avatar-bg-indigo">AK</div>
+          <div class="avatar-initials avatar-bg-emerald">SL</div>
+          <div class="avatar-initials avatar-bg-amber">MR</div>
+          <div class="avatar-initials avatar-bg-rose">TL</div>
+        </div>
+        <span>800+ builders actively assembling teams</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 3: PRODUCT VISUAL (High-Fidelity Platform Window Mockup)
+       ========================================================================= -->
+  <section id="product-visual" class="product-visual-section">
+    <div class="container">
+      <div class="browser-window">
+        <!-- Window Top Bar -->
+        <div class="browser-topbar">
+          <div class="browser-dots">
+            <span class="browser-dot dot-red"></span>
+            <span class="browser-dot dot-yellow"></span>
+            <span class="browser-dot dot-green"></span>
+          </div>
+          <div class="browser-address">
+            <span>🔒</span>
+            <span>zoq.network/workspace/omniagent-core</span>
+          </div>
+          <div class="badge badge-pulse">Live Collaboration</div>
+        </div>
+
+        <!-- Window Mock Content Grid -->
+        <div class="browser-content">
+          <!-- Mock Sidebar -->
+          <div class="mock-sidebar">
+            <div class="mock-nav-group">
+              <span class="mock-nav-label">Navigation</span>
+              <div class="mock-nav-item active">⚡ Live Feed</div>
+              <div class="mock-nav-item">🔮 Projects & Teams</div>
+              <div class="mock-nav-item">💡 Idea Sandbox</div>
+              <div class="mock-nav-item">🎯 Opportunities</div>
+              <div class="mock-nav-item">👥 Crafts & People</div>
+            </div>
+            <div class="mock-nav-group">
+              <span class="mock-nav-label">Active Workspaces</span>
+              <div class="mock-nav-item">● OmniAgent Core</div>
+              <div class="mock-nav-item">● NeuralCanvas</div>
+            </div>
+          </div>
+
+          <!-- Mock Feed Area -->
+          <div class="mock-feed-area">
+            <div class="mock-create-post-bar">
+              <span class="mock-input-fake">Share a project update, idea, or request collaborators...</span>
+              <button class="btn btn-primary btn-sm open-join-modal">Post</button>
+            </div>
+
+            <!-- Active Live Match Card -->
+            <div class="live-match-card">
+              <div class="card-header-bar">
+                <span class="status-tag">● Active Team Formation</span>
+                <span class="badge">Open Roles (2)</span>
+              </div>
+
+              <div class="project-profile-snippet">
+                <div class="project-icon">⚡</div>
+                <div class="project-details">
+                  <h4>OmniAgent Runtime</h4>
+                  <p>Distributed multi-agent orchestration engine for engineering teams</p>
+                </div>
+              </div>
+
+              <div class="match-role-request">
+                <div class="match-role-header">
+                  <span>COLLABORATORS NEEDED</span>
+                  <span class="match-location">Remote • Open Source</span>
+                </div>
+                <p class="match-role-desc">
+                  Seeking 1 UI/UX Designer & 1 Rust / Wasm Systems Engineer
+                </p>
+                <div class="match-skills">
+                  <span class="skill-pill">Rust</span>
+                  <span class="skill-pill">TypeScript</span>
+                  <span class="skill-pill">WebSockets</span>
+                  <span class="skill-pill">Figma</span>
+                </div>
+              </div>
+
+              <div class="collaborators-joined">
+                <div class="team-members-info">
+                  <span class="project-card-author">Team:</span>
+                  <strong>3 Builders joined</strong>
+                </div>
+                <button id="heroCollabBtn" class="btn btn-primary btn-sm" data-status="default">
+                  Request to Collaborate
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mock Right Sidebar -->
+          <div class="mock-widget-sidebar">
+            <div class="mock-widget-card">
+              <span class="mock-widget-title">Active Match Suggestions</span>
+              <div class="mock-item-row">
+                <span>Elena (UI/UX)</span>
+                <span class="skill-pill">Figma</span>
+              </div>
+              <div class="mock-item-row">
+                <span>David (Systems)</span>
+                <span class="skill-pill">Rust</span>
+              </div>
+            </div>
+
+            <div class="mock-widget-card">
+              <span class="mock-widget-title">Ecosystem Pulse</span>
+              <div class="mock-item-row">
+                <span>Active Projects</span>
+                <strong>124</strong>
+              </div>
+              <div class="mock-item-row">
+                <span>Open Collabs</span>
+                <strong style="color:var(--zoq-accent-emerald);">48</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 4: THE PROBLEM (Handbook Section 05)
+       ========================================================================= -->
+  <section id="problem" class="section section-elevated">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Challenge</span>
+        <h2 class="section-title">The Journey Between Meeting and Building Is Broken</h2>
+        <p class="section-subtitle">
+          Technology communities are scattered across 7+ disconnected platforms. Each solves a tiny piece of the puzzle, but the gap between finding someone and creating together remains vast.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <!-- The Fragmented Web -->
+        <div class="problem-card problem-card-bad">
+          <div class="problem-card-header">
+            <span class="problem-icon-cross">✕</span>
+            <h3>The Fragmented Web</h3>
+          </div>
+          <ul class="problem-list">
+            <li class="problem-list-item">
+              <span class="problem-icon-cross">•</span>
+              <span><strong>LinkedIn:</strong> Professional networking dominated by vanity metrics, recruiter noise, and superficial connections.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-cross">•</span>
+              <span><strong>GitHub:</strong> Code repositories with zero contextual social discovery or cross-craft matching.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-cross">•</span>
+              <span><strong>Discord:</strong> Ephemeral, noisy chats where early-stage project proposals get lost in minutes.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-cross">•</span>
+              <span><strong>X / Twitter:</strong> Fleeting hot takes rather than sustained technical collaboration.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-cross">•</span>
+              <span><strong>Product Hunt:</strong> Only useful for finished launches—no home for ideas before they become products.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- The Zoq Solution -->
+        <div class="problem-card problem-card-good">
+          <div class="problem-card-header">
+            <span class="problem-icon-check">✓</span>
+            <h3>The Zoq Unified Ecosystem</h3>
+          </div>
+          <ul class="problem-list">
+            <li class="problem-list-item">
+              <span class="problem-icon-check">•</span>
+              <span><strong>Proof-of-Craft Identity:</strong> Profiles designed around what you build, your skills, and what collaborators you need.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-check">•</span>
+              <span><strong>Explicit Collaboration Calls:</strong> Post projects with dedicated open roles (e.g. "Seeking 1 Designer & 1 Backend Dev").</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-check">•</span>
+              <span><strong>Idea Sandbox:</strong> A respected space for ideas to gain feedback and assemble teams before writing code.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-check">•</span>
+              <span><strong>Complementary Matching:</strong> Connecting developers with designers, founders with engineers, researchers with builders.</span>
+            </li>
+            <li class="problem-list-item">
+              <span class="problem-icon-check">•</span>
+              <span><strong>The Zoq Loop:</strong> Move seamlessly from connection to creation under one unified roof.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 5: THE ZOQ ECOSYSTEM (Handbook Section 08)
+       ========================================================================= -->
+  <section id="ecosystem" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Architecture</span>
+        <h2 class="section-title">The Zoq Ecosystem & Flywheel</h2>
+        <p class="section-subtitle">
+          Designed as a self-reinforcing network effect where every new connection accelerates the creation of real-world technology.
+        </p>
+      </div>
+
+      <div class="ecosystem-diagram-wrap">
+        <div class="ecosystem-loop-graphic">
+          <div class="loop-node">
+            <span class="loop-node-icon">👤</span>
+            <span class="loop-node-title">PEOPLE</span>
+          </div>
+          <span class="loop-connector">→</span>
+
+          <div class="loop-node">
+            <span class="loop-node-icon">🤝</span>
+            <span class="loop-node-title">CONNECTIONS</span>
+          </div>
+          <span class="loop-connector">→</span>
+
+          <div class="loop-node">
+            <span class="loop-node-icon">⚡</span>
+            <span class="loop-node-title">PROJECTS & IDEAS</span>
+          </div>
+          <span class="loop-connector">→</span>
+
+          <div class="loop-node">
+            <span class="loop-node-icon">🚀</span>
+            <span class="loop-node-title">COLLABORATION</span>
+          </div>
+          <span class="loop-connector">→</span>
+
+          <div class="loop-node">
+            <span class="loop-node-icon">🎯</span>
+            <span class="loop-node-title">OPPORTUNITIES</span>
+          </div>
+          <span class="loop-connector">→</span>
+
+          <div class="loop-node">
+            <span class="loop-node-icon">✨</span>
+            <span class="loop-node-title">IMPACT</span>
+          </div>
+        </div>
+
+        <div class="ecosystem-principle-card">
+          <p>
+            "The future is not built by one person. It is built by connected minds."  
+            <span style="color:var(--text-secondary); display:block; font-size:0.9rem; margin-top:0.35rem; font-weight:400;">
+              More People → More Connections → More Projects → More Collaboration → More Opportunities → More Impact.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 6: CORE CAPABILITIES (Handbook Section 06 — The Zoq Solution)
+       ========================================================================= -->
+  <section id="capabilities" class="section section-elevated">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Solution</span>
+        <h2 class="section-title">Core Capabilities</h2>
+        <p class="section-subtitle">
+          Six foundational pillars engineered to support the entire lifecycle of technological creation.
+        </p>
+      </div>
+
+      <div class="capabilities-grid">
+        <!-- 1. People -->
+        <div class="capability-card">
+          <div class="capability-icon">👤</div>
+          <h3>Proof-of-Craft Profiles</h3>
+          <p>Profiles communicating who you are, your verified skills, past projects, active codebases, and exactly what collaborators you are looking for.</p>
+        </div>
+
+        <!-- 2. Projects -->
+        <div class="capability-card">
+          <div class="capability-icon">🔮</div>
+          <h3>Project Launchpads</h3>
+          <p>Showcase what you are building. Projects become discovery hubs for contributors, co-founders, early testers, and investors.</p>
+        </div>
+
+        <!-- 3. Ideas -->
+        <div class="capability-card">
+          <div class="capability-icon">💡</div>
+          <h3>The Idea Sandbox</h3>
+          <p>Ideas deserve somewhere to live before they become products. Test hypotheses, collect feedback, and find early collaborators with zero friction.</p>
+        </div>
+
+        <!-- 4. Companies -->
+        <div class="capability-card">
+          <div class="capability-icon">🏢</div>
+          <h3>Startup Showcases</h3>
+          <p>Early-stage startups and high-growth technology companies connect directly with passionate builders and verified craft talent.</p>
+        </div>
+
+        <!-- 5. Collaboration -->
+        <div class="capability-card">
+          <div class="capability-icon">⚡</div>
+          <h3>Purposeful Collaboration</h3>
+          <p>Move from "That's interesting" to "Let's build it" with transparent team formation, role allocations, and milestone alignment.</p>
+        </div>
+
+        <!-- 6. Real-time Feed -->
+        <div class="capability-card">
+          <div class="capability-icon">📡</div>
+          <h3>Real-Time Tech Discourse</h3>
+          <p>A signal-rich feed of working demos, code snippets, architecture breakdowns, and tech stories—free from engagement bait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 7: WHO IT'S FOR (Handbook Section 07)
+       ========================================================================= -->
+  <section id="audience" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Craft Directory</span>
+        <h2 class="section-title">Who Is Zoq For?</h2>
+        <p class="section-subtitle">
+          Every breakthrough requires a synthesis of diverse crafts. Find your place in the network.
+        </p>
+      </div>
+
+      <div class="audience-grid">
+        <!-- Developers -->
+        <div class="audience-card">
+          <div class="audience-icon">💻</div>
+          <h3>Developers</h3>
+          <p>Frontend, backend, mobile, systems, and AI engineers looking for meaningful projects and complementary design talent.</p>
+          <span class="target-tag">ENGINEERING • ARCHITECTURE</span>
+        </div>
+
+        <!-- Designers -->
+        <div class="audience-card">
+          <div class="audience-icon">🎨</div>
+          <h3>Designers</h3>
+          <p>UI/UX, product, motion, and visual designers who want to bring experiences alive with talented technical builders.</p>
+          <span class="target-tag">UI/UX • DESIGN SYSTEMS</span>
+        </div>
+
+        <!-- Researchers -->
+        <div class="audience-card">
+          <div class="audience-icon">🔬</div>
+          <h3>Researchers</h3>
+          <p>AI researchers, scientists, and academics looking to transform theoretical work into deployable, open-source technology.</p>
+          <span class="target-tag">AI SCIENCE • DEEP TECH</span>
+        </div>
+
+        <!-- Founders -->
+        <div class="audience-card">
+          <div class="audience-icon">🚀</div>
+          <h3>Founders</h3>
+          <p>Visionaries launching startups who need technical co-founders, early core engineers, and advisory collaborators.</p>
+          <span class="target-tag">STARTUPS • VENTURES</span>
+        </div>
+
+        <!-- Creators -->
+        <div class="audience-card">
+          <div class="audience-icon">🎬</div>
+          <h3>Creators</h3>
+          <p>Technical educators, tutorial authors, demo makers, and writers building an authentic, engaged builder audience.</p>
+          <span class="target-tag">MEDIA • COMMUNITY</span>
+        </div>
+
+        <!-- Students -->
+        <div class="audience-card">
+          <div class="audience-icon">🎓</div>
+          <h3>Students</h3>
+          <p>Learners looking for senior mentors, portfolio-defining team projects, hackathons, internships, and opportunities.</p>
+          <span class="target-tag">MENTORSHIP • EARLY CAREER</span>
+        </div>
+
+        <!-- Companies -->
+        <div class="audience-card">
+          <div class="audience-icon">🏢</div>
+          <h3>Companies</h3>
+          <p>High-growth technology startups and agencies hunting for verified builders, innovative teams, and collaboration partners.</p>
+          <span class="target-tag">HIRING • PARTNERSHIPS</span>
+        </div>
+
+        <!-- Tech Enthusiasts -->
+        <div class="audience-card">
+          <div class="audience-icon">🌐</div>
+          <h3>Tech Enthusiasts</h3>
+          <p>Curious minds who love discovering emerging technologies, beta testing early builds, and providing critical feedback.</p>
+          <span class="target-tag">DISCOVERY • EARLY ACCESS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 8: PROJECT SHOWCASE (Handbook Section 10)
+       ========================================================================= -->
+  <section id="projects" class="section section-elevated">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Featured Projects</span>
+        <h2 class="section-title">Built on Zoq</h2>
+        <p class="section-subtitle">
+          Explore live technical initiatives currently assembling teams and looking for contributors right now.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-card-title-wrap">
+              <div class="project-card-icon project-icon-indigo">🔮</div>
+              <div>
+                <h4 class="project-card-title">NeuralCanvas</h4>
+                <span class="project-card-author">by @elena_ux</span>
+              </div>
+            </div>
+            <span class="badge badge-pulse">Building</span>
+          </div>
+          <p class="project-card-desc">
+            An open-source generative canvas tool that translates natural language prompts into live responsive Tailwind components.
+          </p>
+          <div class="project-roles-wanted">
+            <span class="roles-label">Seeking Collaborators</span>
+            <div class="roles-list">
+              <span class="role-badge">WebGL Engineer</span>
+              <span class="role-badge">Fullstack Dev (React)</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm project-card-btn open-join-modal">
+            View Project Details
+          </button>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-card-title-wrap">
+              <div class="project-card-icon project-icon-emerald">🧬</div>
+              <div>
+                <h4 class="project-card-title">BioPulse Lab</h4>
+                <span class="project-card-author">by @dr_chen</span>
+              </div>
+            </div>
+            <span class="badge badge-pulse">Research</span>
+          </div>
+          <p class="project-card-desc">
+            Accelerating genomic sequence variation analysis using open deep learning models with lightweight client-side WebGPU inference.
+          </p>
+          <div class="project-roles-wanted">
+            <span class="roles-label">Seeking Collaborators</span>
+            <div class="roles-list">
+              <span class="role-badge">Bioinformatician</span>
+              <span class="role-badge">Python / PyTorch Lead</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm project-card-btn open-join-modal">
+            View Project Details
+          </button>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-card-title-wrap">
+              <div class="project-card-icon project-icon-rose">🛡️</div>
+              <div>
+                <h4 class="project-card-title">ZeroTrace Auth</h4>
+                <span class="project-card-author">by @marcus_dev</span>
+              </div>
+            </div>
+            <span class="badge badge-pulse">Prototype</span>
+          </div>
+          <p class="project-card-desc">
+            Decentralized verifiable credential verification for developer portfolios without sharing private account keys or personal data.
+          </p>
+          <div class="project-roles-wanted">
+            <span class="roles-label">Seeking Collaborators</span>
+            <div class="roles-list">
+              <span class="role-badge">Cryptography Dev</span>
+              <span class="role-badge">UI Designer</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm project-card-btn open-join-modal">
+            View Project Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 9: OPPORTUNITIES (Handbook Section 06 & 08)
+       ========================================================================= -->
+  <section id="opportunities" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Opportunities</span>
+        <h2 class="section-title">Fueling the Future of Builders</h2>
+        <p class="section-subtitle">
+          Beyond traditional job boards: discover grants, hackathons, fellowships, and founding teams ready to collaborate.
+        </p>
+      </div>
+
+      <div class="opportunities-grid">
+        <!-- Opp 1: Grant -->
+        <div class="opportunity-card">
+          <div class="opportunity-badge-row">
+            <span class="opp-type-badge">Grant</span>
+            <span class="opp-val-badge">$15,000 USD</span>
+          </div>
+          <h4>Autonomous Agentic Tooling Grant</h4>
+          <p>Supporting open-source developers building developer tooling, evaluation harnesses, and runtime extensions for AI agents.</p>
+          <div class="opportunity-footer">
+            <span>Deadline: Oct 15, 2026</span>
+            <button class="btn btn-glass btn-sm open-join-modal">Apply</button>
+          </div>
+        </div>
+
+        <!-- Opp 2: Hackathon -->
+        <div class="opportunity-card">
+          <div class="opportunity-badge-row">
+            <span class="opp-type-badge">Hackathon</span>
+            <span class="opp-val-badge">$25,000 Prize Pool</span>
+          </div>
+          <h4>Global WebAssembly Sprint 2026</h4>
+          <p>Build blazing fast edge, browser, and serverless applications leveraging modern WebAssembly compilers and runtimes.</p>
+          <div class="opportunity-footer">
+            <span>Starts: Nov 1, 2026</span>
+            <button class="btn btn-glass btn-sm open-join-modal">Register</button>
+          </div>
+        </div>
+
+        <!-- Opp 3: Co-founder -->
+        <div class="opportunity-card">
+          <div class="opportunity-badge-row">
+            <span class="opp-type-badge">Co-Founder</span>
+            <span class="opp-val-badge">Equity + Seed</span>
+          </div>
+          <h4>Robotics Vision Engine — Technical Co-founder</h4>
+          <p>Venture-backed spatial computing startup looking for a founding systems engineer specializing in SLAM and spatial perception.</p>
+          <div class="opportunity-footer">
+            <span>Remote / SF</span>
+            <button class="btn btn-glass btn-sm open-join-modal">Connect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 10: HOW ZOQ WORKS (Handbook Section 09 — The 7-Step Zoq Journey)
+       ========================================================================= -->
+  <section id="how-it-works" class="section section-elevated">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How Zoq Works</span>
+        <h2 class="section-title">The 7-Step Zoq Journey</h2>
+        <p class="section-subtitle">
+          A seamless path designed to turn an isolated technical spark into deployed real-world impact.
+        </p>
+      </div>
+
+      <div class="how-steps-container">
+        <!-- 1. Join -->
+        <div class="how-step-card">
+          <span class="how-step-num">01</span>
+          <div class="how-step-icon">🔑</div>
+          <h4>Join</h4>
+          <p>Create your builder account in under 60 seconds.</p>
+        </div>
+
+        <!-- 2. Profile -->
+        <div class="how-step-card">
+          <span class="how-step-num">02</span>
+          <div class="how-step-icon">👤</div>
+          <h4>Build Profile</h4>
+          <p>Declare your crafts, active stack, and collaborator needs.</p>
+        </div>
+
+        <!-- 3. Discover -->
+        <div class="how-step-card">
+          <span class="how-step-num">03</span>
+          <div class="how-step-icon">🔍</div>
+          <h4>Discover</h4>
+          <p>Explore inspiring projects, emerging tech ideas, and builders.</p>
+        </div>
+
+        <!-- 4. Connect -->
+        <div class="how-step-card">
+          <span class="how-step-num">04</span>
+          <div class="how-step-icon">🤝</div>
+          <h4>Connect</h4>
+          <p>Connect with people based on complementary skills.</p>
+        </div>
+
+        <!-- 5. Interact -->
+        <div class="how-step-card">
+          <span class="how-step-num">05</span>
+          <div class="how-step-icon">💬</div>
+          <h4>Interact</h4>
+          <p>Post updates, demo builds, and share architectural insights.</p>
+        </div>
+
+        <!-- 6. Collaborate -->
+        <div class="how-step-card">
+          <span class="how-step-num">06</span>
+          <div class="how-step-icon">⚡</div>
+          <h4>Collaborate</h4>
+          <p>Form teams, assign roles, and align on building together.</p>
+        </div>
+
+        <!-- 7. Create -->
+        <div class="how-step-card">
+          <span class="how-step-num">07</span>
+          <div class="how-step-icon">🚀</div>
+          <h4>Create</h4>
+          <p>Ship software, launch startups, and shape the future.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 11: FINAL CTA
+       ========================================================================= -->
+  <section class="final-cta-section">
+    <div class="container">
+      <div class="manifesto-quote-banner">
+        <span class="badge">THE ZOQ MANIFESTO</span>
+        <h2 class="manifesto-quote-text">
+          "A developer with an idea needs a designer. A designer needs a builder. A founder needs a team. A researcher needs collaborators. Zoq exists to create that place."
+        </h2>
+        <p class="manifesto-quote-sub">
+          Where tech minds meet before they build the future. Join the network and start building today.
+        </p>
+        <button class="btn btn-primary btn-lg open-join-modal">
+          Join the Zoq Network
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 12: FOOTER (Senior Multi-Column Architecture)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Newsletter Dispatch Bar -->
+      <div class="footer-newsletter-bar">
+        <div class="newsletter-info">
+          <h4>Join the Zoq Dispatch</h4>
+          <p>Get a weekly curated breakdown of breakthrough projects, open collaborator calls, and ecosystem releases.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" required placeholder="Enter your developer email" class="newsletter-input" aria-label="Email address for newsletter">
+          <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Main Directory Columns -->
+      <div class="footer-grid">
+        <!-- Brand & Status Column -->
+        <div class="footer-brand">
+          <a href="#" class="brand-logo" aria-label="Zoq Home">
+            <span class="logo-badge">Z</span>
+            <span>ZOQ</span>
+          </a>
+          <p>
+            Where Tech Minds Meet Before They Build the Future. The global collaboration ecosystem turning technical connections into shared creation.
+          </p>
+          <div class="footer-status-pill">
+            <span class="badge-pulse"></span>
+            <span>All Systems Operational • Phase 1</span>
+          </div>
+          <!-- Socials -->
+          <div class="footer-socials">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="X / Twitter">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Discord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h0a14.5 14.5 0 0 0-4-1.2 11.5 11.5 0 0 0-.5 1.2 13 13 0 0 0-3 0 11.5 11.5 0 0 0-.5-1.2A14.5 14.5 0 0 0 6 6a17.2 17.2 0 0 0-3 10.5 14.8 14.8 0 0 0 4.5 2.3c.4-.5.7-1.1 1-1.7-.5-.2-1-.5-1.5-.8.1-.1.2-.2.3-.3a11.2 11.2 0 0 0 9.4 0c.1.1.2.2.3.3-.5.3-1 .6-1.5.8.3.6.6 1.2 1 1.7a14.8 14.8 0 0 0 4.5-2.3A17.2 17.2 0 0 0 18 6zM8.5 14c-.8 0-1.5-.7-1.5-1.5S7.7 11 8.5 11s1.5.7 1.5 1.5S9.3 14 8.5 14zm7 0c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"></path></svg>
+            </a>
+            <a href="https://slack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Slack">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="2" width="3" height="8" rx="1.5"></rect><path d="M19 8.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path><rect x="8" y="14" width="3" height="8" rx="1.5"></rect><path d="M5 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"></path><rect x="14" y="13" width="8" height="3" rx="1.5"></rect><path d="M15.5 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"></path><rect x="2" y="8" width="8" height="3" rx="1.5"></rect><path d="M8.5 5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Ecosystem -->
+        <div class="footer-col">
+          <h5>Ecosystem</h5>
+          <ul>
+            <li><a href="#ecosystem">The Zoq Loop</a></li>
+            <li><a href="#projects">Discover Projects</a></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Idea Sandbox</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Collaboration Calls</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Hackathons & Grants</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Crafts -->
+        <div class="footer-col">
+          <h5>Crafts</h5>
+          <ul>
+            <li><button type="button" class="footer-link-btn open-join-modal">Developers & Engineers</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">UI/UX Designers</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">AI Researchers</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Technical Founders</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Students & Mentorship</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Platform & Docs -->
+        <div class="footer-col">
+          <h5>Platform & Docs</h5>
+          <ul>
+            <li><a href="HANDBOOK.md" target="_blank" rel="noopener noreferrer">Team Handbook (v1.0)</a></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Engineering Standards</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Architecture Roadmap</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Contribution Guide</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Security & Privacy</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Trust & Company -->
+        <div class="footer-col">
+          <h5>Trust & Company</h5>
+          <ul>
+            <li><a href="#manifesto">The Zoq Manifesto</a></li>
+            <li><a href="#audience">Who We Build For</a></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Code of Conduct</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Open Source Ethos</button></li>
+            <li><button type="button" class="footer-link-btn open-join-modal">Contact Core Team</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Sub-Bar -->
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zoq Core Team. Built by connected minds.</span>
+        <span class="footer-bottom-motto">CONNECT &bull; BUILD &bull; COLLABORATE &bull; INNOVATE</span>
+        <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Scroll to top of page">
+          <span>Back to top</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       AUTHENTICATION MODAL (Sign Up / Log In / Forgot Password)
+       ========================================================================= -->
+  <div id="authModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="authModalHeading">
+    <div class="modal-card">
+      <button class="modal-close-btn auth-modal-close" aria-label="Close authentication window">&times;</button>
+      
+      <!-- ==================== VIEW 1: SIGN UP ==================== -->
+      <div id="authSignupView" class="auth-view active">
+        <div class="modal-header-group">
+          <span class="badge">JOIN THE ECOSYSTEM</span>
+          <h3 id="authModalHeading">Create Your Zoq Profile</h3>
+          <p>Where tech minds meet before they build the future.</p>
+        </div>
+
+        <div id="signupAlert" class="auth-alert" role="alert"></div>
+
+        <form id="authSignupForm" class="modal-form" novalidate>
+          <div>
+            <label for="signupName" class="modal-label">Full Name</label>
+            <input type="text" id="signupName" required placeholder="e.g. Alex Rivera" class="modal-input" autocomplete="name">
+          </div>
+
+          <div>
+            <label for="signupEmail" class="modal-label">Email Address</label>
+            <input type="email" id="signupEmail" required placeholder="alex@zoq.network" class="modal-input" autocomplete="email">
+          </div>
+
+          <div>
+            <label class="modal-label">What best describes your primary craft?</label>
+            <div class="auth-craft-grid">
+              <div class="auth-craft-pill active" data-craft="Developer">💻 Developer</div>
+              <div class="auth-craft-pill" data-craft="Designer">🎨 Designer</div>
+              <div class="auth-craft-pill" data-craft="Founder">🚀 Founder</div>
+              <div class="auth-craft-pill" data-craft="Researcher">🔬 Researcher</div>
+              <div class="auth-craft-pill" data-craft="Creator">🎬 Creator</div>
+              <div class="auth-craft-pill" data-craft="Student">🎓 Student</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="signupPassword" class="modal-label">Password (min 6 characters)</label>
+            <div class="password-input-wrap">
+              <input type="password" id="signupPassword" required placeholder="••••••••" class="modal-input" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-target-input="signupPassword" aria-label="Toggle password visibility">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="signupSubmitBtn" class="btn btn-primary modal-submit-btn">
+            Create Account
+          </button>
+
+          <p class="auth-footer-text">
+            Already have an account? 
+            <button type="button" class="auth-switch-link" data-switch-view="authLoginView">Sign In</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- ==================== VIEW 2: LOG IN ==================== -->
+      <div id="authLoginView" class="auth-view">
+        <div class="modal-header-group">
+          <span class="badge">WELCOME BACK</span>
+          <h3>Log In to Zoq</h3>
+          <p>Resume your collaborations and active projects.</p>
+        </div>
+
+        <div id="loginAlert" class="auth-alert" role="alert"></div>
+
+        <!-- One-Click Saved Account Selector -->
+        <div id="quickAccountsTray" class="quick-accounts-tray">
+          <span class="quick-accounts-title">Saved Accounts (1-Click Fill):</span>
+          <div id="savedAccountsList" class="saved-accounts-pills"></div>
+        </div>
+
+        <form id="authLoginForm" class="modal-form" novalidate>
+          <div>
+            <label for="loginEmail" class="modal-label">Email Address or Username</label>
+            <input type="text" id="loginEmail" required placeholder="alex@zoq.network or @alex" class="modal-input" autocomplete="username">
+          </div>
+
+          <div>
+            <label for="loginPassword" class="modal-label">Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="loginPassword" required placeholder="••••••••" class="modal-input" autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" data-target-input="loginPassword" aria-label="Toggle password visibility">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            
+            <div class="auth-options-row">
+              <label class="remember-checkbox-wrap" for="loginRememberMe">
+                <input type="checkbox" id="loginRememberMe" checked>
+                <span>Remember login details</span>
+              </label>
+              <button type="button" class="auth-forgot-link" data-switch-view="authForgotView">Forgot password?</button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary modal-submit-btn">
+            Log In
+          </button>
+
+          <p class="auth-footer-text">
+            Don't have an account? 
+            <button type="button" class="auth-switch-link" data-switch-view="authSignupView">Join Zoq</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- ==================== VIEW 3: FORGOT PASSWORD ==================== -->
+      <div id="authForgotView" class="auth-view">
+        <div class="modal-header-group">
+          <span class="badge">ACCOUNT RECOVERY</span>
+          <h3>Reset Password</h3>
+          <p>Enter your registered email and we'll send reset instructions.</p>
+        </div>
+
+        <div id="forgotAlert" class="auth-alert" role="alert"></div>
+
+        <form id="authForgotForm" class="modal-form" novalidate>
+          <div>
+            <label for="forgotEmail" class="modal-label">Email Address</label>
+            <input type="email" id="forgotEmail" required placeholder="alex@zoq.network" class="modal-input" autocomplete="email">
+          </div>
+
+          <button type="submit" id="forgotSubmitBtn" class="btn btn-primary modal-submit-btn">
+            Send Reset Instructions
+          </button>
+
+          <p class="auth-footer-text">
+            Remembered your password? 
+            <button type="button" class="auth-switch-link" data-switch-view="authLoginView">Back to Log In</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ONBOARDING WIZARD MODAL (Zoq People Profile Setup)
+       ========================================================================= -->
+  <div id="onboardingModal" class="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboardingModalTitle">
+    <div class="onboarding-backdrop"></div>
+    <div class="onboarding-dialog">
+      <!-- Stepper Header -->
+      <div class="onboarding-header">
+        <div class="onboarding-brand-tag">
+          <span class="logo-badge">Z</span>
+          <span>ZOQ ONBOARDING</span>
+        </div>
+        <button type="button" id="onboardingCloseBtn" class="modal-close" aria-label="Close onboarding">×</button>
+      </div>
+
+      <!-- Stepper Progress Bar -->
+      <div class="onboarding-stepper">
+        <div class="onboarding-progress-track">
+          <div id="onboardingProgressBar" class="onboarding-progress-fill"></div>
+        </div>
+        <div class="step-indicators">
+          <div class="step-indicator-pill active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-name">Identity</span>
+          </div>
+          <div class="step-indicator-pill" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-name">Craft & Passions</span>
+          </div>
+          <div class="step-indicator-pill" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-name">Building & Goals</span>
+          </div>
+          <div class="step-indicator-pill" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-name">Profile Card</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: IDENTITY & PERSONA -->
+      <div class="onboarding-step-pane active" data-step="1">
+        <div class="onboarding-pane-header">
+          <span class="badge">STEP 1 OF 3</span>
+          <h2 id="onboardingModalTitle">Craft Your Zoq Identity</h2>
+          <p>Tell the network who you are and choose your primary craft in the ecosystem.</p>
+        </div>
+
+        <div id="step1Alert" class="auth-alert" role="alert"></div>
+
+        <div class="onboarding-form-grid">
+          <!-- Avatar Uploader & Presets -->
+          <div class="onboard-field-group">
+            <label class="modal-label">Profile Picture</label>
+            <div class="onboard-avatar-section">
+              <div id="onboardAvatarPreview" class="onboard-avatar-preview">
+                <span class="onboard-avatar-initials" id="onboardAvatarInitials">Z</span>
+              </div>
+              <div class="onboard-avatar-controls">
+                <div class="avatar-actions-row">
+                  <label for="onboardAvatarInput" class="btn btn-outline btn-sm custom-file-upload">
+                    Upload Photo
+                  </label>
+                  <input type="file" id="onboardAvatarInput" accept="image/*" class="visually-hidden">
+                  <button type="button" id="onboardRemoveAvatarBtn" class="btn btn-glass btn-sm" style="display: none;">Remove</button>
+                </div>
+                <div class="avatar-presets-wrap">
+                  <span class="preset-label">Or choose a preset:</span>
+                  <div id="onboardAvatarPresets" class="avatar-preset-grid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="onboard-input-row">
+            <div>
+              <label for="onboardName" class="modal-label">Full Name</label>
+              <input type="text" id="onboardName" required placeholder="Elena Rostova" class="modal-input">
+            </div>
+
+            <div>
+              <label for="onboardUsername" class="modal-label">Username</label>
+              <div class="username-input-wrap">
+                <span class="username-prefix">@</span>
+                <input type="text" id="onboardUsername" required placeholder="elena_rostova" class="modal-input username-field">
+              </div>
+            </div>
+          </div>
+
+          <!-- Role Selector Grid -->
+          <div class="onboard-field-group">
+            <label class="modal-label">Primary Role</label>
+            <div id="onboardRoleGrid" class="onboard-role-grid">
+              <div class="onboard-role-card selected" data-role="Developer">
+                <span class="role-icon">💻</span>
+                <span class="role-title">Developer</span>
+                <span class="role-desc">Frontend, backend, mobile, AI & systems</span>
+              </div>
+              <div class="onboard-role-card" data-role="Designer">
+                <span class="role-icon">🎨</span>
+                <span class="role-title">Designer</span>
+                <span class="role-desc">UI/UX, product, brand & creative systems</span>
+              </div>
+              <div class="onboard-role-card" data-role="Founder">
+                <span class="role-icon">⚡</span>
+                <span class="role-title">Founder</span>
+                <span class="role-desc">Building startups, ventures & products</span>
+              </div>
+              <div class="onboard-role-card" data-role="Student">
+                <span class="role-icon">🎓</span>
+                <span class="role-title">Student</span>
+                <span class="role-desc">Learning, exploring, seeking mentors & projects</span>
+              </div>
+              <div class="onboard-role-card" data-role="Researcher">
+                <span class="role-icon">🔬</span>
+                <span class="role-title">Researcher</span>
+                <span class="role-desc">AI research, papers, deep tech & science</span>
+              </div>
+              <div class="onboard-role-card" data-role="Creator">
+                <span class="role-icon">📹</span>
+                <span class="role-title">Creator</span>
+                <span class="role-desc">Tech writing, video, podcasts & demos</span>
+              </div>
+              <div class="onboard-role-card" data-role="Tech Enthusiast">
+                <span class="role-icon">🚀</span>
+                <span class="role-title">Tech Enthusiast</span>
+                <span class="role-desc">Exploring innovations & following progress</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short Bio -->
+          <div class="onboard-field-group">
+            <div class="modal-label-row">
+              <label for="onboardBio" class="modal-label">Short Bio</label>
+              <span id="bioCharCount" class="char-counter">0/160</span>
+            </div>
+            <textarea id="onboardBio" maxlength="160" rows="3" placeholder="Building distributed systems and agentic AI pipelines. Open to collaborating on open-source devtools." class="modal-input"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: CRAFT & PASSIONS (SKILLS & INTERESTS) -->
+      <div class="onboarding-step-pane" data-step="2">
+        <div class="onboarding-pane-header">
+          <span class="badge">STEP 2 OF 3</span>
+          <h2>Skills & Technical Passions</h2>
+          <p>Highlight your core superpowers and technical domains to help the ecosystem match you with collaborators.</p>
+        </div>
+
+        <div id="step2Alert" class="auth-alert" role="alert"></div>
+
+        <div class="onboarding-form-grid">
+          <!-- Skills Selection -->
+          <div class="onboard-field-group">
+            <label class="modal-label">Core Skills (Selected)</label>
+            <div id="onboardSkillsList" class="tags-container"></div>
+
+            <div class="custom-tag-row">
+              <input type="text" id="onboardCustomSkillInput" placeholder="Add custom skill (e.g. WebGPU, Rust, PyTorch)..." class="modal-input custom-tag-input">
+              <button type="button" id="onboardAddSkillBtn" class="btn btn-outline btn-sm">+ Add</button>
+            </div>
+
+            <div class="suggested-tags-block">
+              <span class="suggested-tags-title">Popular Suggestions (Click to add):</span>
+              <div id="onboardPopularSkills" class="suggested-tags-grid"></div>
+            </div>
+          </div>
+
+          <!-- Interests & Domains -->
+          <div class="onboard-field-group">
+            <label class="modal-label">Domains & Interests</label>
+            <p class="field-hint">Select the technology sectors you're actively exploring or interested in building.</p>
+            <div id="onboardInterestsGrid" class="interests-pill-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: WHAT YOU'RE BUILDING & LOOKING FOR -->
+      <div class="onboarding-step-pane" data-step="3">
+        <div class="onboarding-pane-header">
+          <span class="badge">STEP 3 OF 3</span>
+          <h2>What You're Building & Looking For</h2>
+          <p>Zoq is where tech minds meet before they build the future. Signal your current initiative and goals.</p>
+        </div>
+
+        <div id="step3Alert" class="auth-alert" role="alert"></div>
+
+        <div class="onboarding-form-grid">
+          <!-- What they're currently building -->
+          <div class="onboard-field-group">
+            <div class="field-title-group">
+              <label class="modal-label">What are you currently building?</label>
+              <span class="field-optional-badge">Optional</span>
+            </div>
+            <div class="building-inputs-stack">
+              <div class="building-row-split">
+                <input type="text" id="onboardProjTitle" placeholder="Project Name (e.g. Nexus Orchestrator)" class="modal-input">
+                <select id="onboardProjStage" class="modal-input modal-select">
+                  <option value="Concept / Idea">Concept / Idea</option>
+                  <option value="In Development" selected>In Development (MVP)</option>
+                  <option value="Launched / Live">Launched / Live</option>
+                  <option value="Seeking Co-Founder">Seeking Co-Founder</option>
+                </select>
+              </div>
+              <textarea id="onboardProjDesc" rows="2" placeholder="Brief 1-2 sentence description of what the project solves or explores..." class="modal-input"></textarea>
+            </div>
+          </div>
+
+          <!-- What they're looking for -->
+          <div class="onboard-field-group">
+            <label class="modal-label">What are you looking for on Zoq?</label>
+            <p class="field-hint">Select all collaboration outcomes you want to unlock.</p>
+            <div id="onboardGoalsGrid" class="goals-selection-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: LIVE PROFILE CARD PREVIEW -->
+      <div class="onboarding-step-pane" data-step="4">
+        <div class="onboarding-pane-header">
+          <span class="badge badge-emerald">PROFILE READY</span>
+          <h2>Welcome to the Zoq People Network!</h2>
+          <p>Here is your Proof-of-Craft ecosystem profile card. You are ready to connect, build, and innovate.</p>
+        </div>
+
+        <div id="liveProfileCardPreview" class="profile-preview-wrapper"></div>
+      </div>
+
+      <!-- Onboarding Wizard Footer Navigation -->
+      <div class="onboarding-footer">
+        <button type="button" id="onboardingPrevBtn" class="btn btn-glass" style="visibility: hidden;">
+          ← Back
+        </button>
+        <div class="onboarding-footer-right">
+          <button type="button" id="onboardingNextBtn" class="btn btn-primary">
+            Continue →
+          </button>
+          <button type="button" id="onboardingSubmitBtn" class="btn btn-primary" style="display: none;">
+            Enter Zoq Ecosystem 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ZOQ PEOPLE PROFILE VIEWER MODAL (From Navbar)
+       ========================================================================= -->
+  <div id="profileViewerModal" class="modal profile-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="profileViewerTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="modal-header">
+        <div class="modal-header-brand">
+          <span class="logo-badge">Z</span>
+          <span id="profileViewerTitle">Zoq People Profile</span>
+        </div>
+        <button type="button" id="profileViewerCloseBtn" class="modal-close" aria-label="Close modal">×</button>
+      </div>
+
+      <div id="profileViewerContent" class="profile-viewer-body"></div>
+
+      <div class="modal-footer-actions">
+        <button type="button" id="profileViewerEditBtn" class="btn btn-glass btn-sm">
+          ✏️ Edit Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
