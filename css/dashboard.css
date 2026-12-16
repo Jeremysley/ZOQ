@@ -394,6 +394,7 @@
 .summary-stats-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
   padding: 0.75rem 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
@@ -409,10 +410,27 @@
 }
 
 .summary-stat-lbl {
+  display: block;
   font-size: 0.65rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.summary-logout-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.summary-logout-btn:hover {
+  color: var(--text-main);
 }
 
 .summary-profile-link {
@@ -640,6 +658,42 @@
 .composer-media-btn:hover {
   color: var(--zoq-primary);
   border-color: var(--zoq-primary);
+}
+
+/* Subtle X-style feel for the composer */
+.composer-audience {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  color: var(--zoq-accent-cyan);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: rgba(34, 211, 238, 0.08);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.composer-x-vibe .composer-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  padding: 0.35rem 0;
+  font-size: 1.02rem;
+  min-height: 64px;
+}
+
+.composer-x-vibe .composer-input:focus {
+  border-bottom-color: var(--zoq-accent-cyan);
+}
+
+.composer-x-vibe #dashComposerSubmitBtn {
+  background: linear-gradient(135deg, var(--zoq-accent-cyan) 0%, var(--zoq-primary) 100%);
+  border-radius: 999px;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
 }
 
 /* Feed Header Controls & Live Indicator */

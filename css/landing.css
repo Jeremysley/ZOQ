@@ -50,14 +50,15 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.15rem;
   list-style: none;
 }
 
 .nav-links a {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: color var(--transition-fast);
 }
 
@@ -1354,13 +1355,16 @@
   align-items: center;
   justify-content: center;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--transition-normal);
+  transition: opacity var(--transition-normal), visibility 0s linear var(--transition-normal);
 }
 
 .modal-overlay.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity var(--transition-normal), visibility 0s linear 0s;
 }
 
 .modal-card {
@@ -1392,6 +1396,83 @@
 }
 
 .modal-close-btn:hover { color: var(--text-main); }
+
+/* Generic modal structure */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* Lightweight X-style composer for Builder Updates */
+.story-composer-card {
+  max-width: 500px;
+  padding: 1.5rem;
+}
+
+.story-composer-card .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.story-composer-card .modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1.1rem 0;
+}
+
+.story-composer-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.story-composer-card textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 90px;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.story-composer-card textarea:focus {
+  border-color: var(--zoq-primary);
+}
+
+.story-composer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.story-composer-card .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
 
 .auth-view {
   display: none;
@@ -2524,6 +2605,32 @@
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    gap: 1rem;
+    background: var(--bg-surface);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-nav-toggle {
+    display: block;
   }
 }
 

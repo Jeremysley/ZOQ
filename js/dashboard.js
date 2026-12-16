@@ -607,8 +607,8 @@
         <!-- Expandable Comments Thread -->
         <div class="post-comments-container">
           <div class="comments-list">${commentsHtml}</div>
-          <form class="comment-input-row">
-            <input type="text" placeholder="Write a constructive response..." required>
+          <form class="comment-input-row" novalidate>
+            <input type="text" placeholder="Write a constructive response...">
             <button type="submit" class="btn btn-primary btn-sm">Reply</button>
           </form>
         </div>

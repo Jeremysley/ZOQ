@@ -388,14 +388,12 @@
     if (reel) renderStoriesReel(reel);
   }
 
-  function openAddStoryPrompt() {
-    const headline = prompt('Share your 24-hour Builder Update:\n(e.g., "Refactoring WebGPU compute shaders for 3D topology")');
-    if (!headline || !headline.trim()) return;
+  function publishSelfStory(headline) {
+    const cleanHeadline = (headline || '').trim();
+    if (!cleanHeadline) return false;
 
     const user = getUserSession();
     const stories = getStories();
-
-    // Upsert self story
     const existingIndex = stories.findIndex(s => s.isSelf);
     const newStory = {
       id: 'story_self_' + Date.now(),
@@ -405,9 +403,9 @@
       avatarUrl: user.avatarUrl,
       avatarInitials: user.avatarInitials || 'ER',
       avatarBg: user.avatarBg || 'avatar-bg-indigo',
-      tag: 'Focus 🚀',
+      tag: '✨ Focus',
       topic: 'CURRENT SPRINT',
-      headline: headline.trim(),
+      headline: cleanHeadline,
       details: 'Working actively on this sprint focus today in the ZOQ ecosystem.',
       tech: ['Sprint', 'ZoqNetwork'],
       timestamp: 'Just now',
@@ -424,6 +422,85 @@
     const reel = document.querySelector('.stories-reel-container');
     if (reel) renderStoriesReel(reel);
     showToast('Your 24h Builder Update is now live!');
+    return true;
+  }
+
+  function openAddStoryPrompt() {
+    let overlay = document.getElementById('zoqStoryComposerModal');
+    const focusInput = () => {
+      const field = overlay && overlay.querySelector('textarea');
+      if (field) field.focus();
+    };
+
+    if (overlay) {
+      overlay.classList.add('active');
+      focusInput();
+      return;
+    }
+
+    overlay = document.createElement('div');
+    overlay.id = 'zoqStoryComposerModal';
+    overlay.className = 'modal-overlay story-composer-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'zoqStoryComposerTitle');
+    overlay.innerHTML = `
+      <div class="modal-backdrop" data-story-close></div>
+      <div class="modal-card story-composer-card">
+        <div class="modal-header">
+          <h3 id="zoqStoryComposerTitle" class="modal-title">Share a Builder Update</h3>
+          <button type="button" class="modal-close-btn" data-story-close aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="story-composer-hint">What are you building or focusing on in the next 24 hours?</p>
+          <textarea id="zoqStoryComposerInput" rows="3" maxlength="180" placeholder="e.g. Refactoring WebGPU compute shaders for 3D topology"></textarea>
+          <div class="story-composer-meta">
+            <span>Visible to your network for 24 hours</span>
+            <span id="zoqStoryCharCount">0 / 180</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-story-close>Cancel</button>
+          <button type="button" id="zoqStoryComposerPost" class="btn btn-primary btn-sm">Post update</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const input = overlay.querySelector('#zoqStoryComposerInput');
+    const counter = overlay.querySelector('#zoqStoryCharCount');
+
+    const escHandler = (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closeComposer();
+    };
+
+    function closeComposer() {
+      overlay.classList.remove('active');
+      document.removeEventListener('keydown', escHandler);
+      if (input) input.value = '';
+      if (counter) counter.textContent = '0 / 180';
+    }
+
+    function submitComposer() {
+      if (!input) return;
+      if (publishSelfStory(input.value)) closeComposer();
+    }
+
+    overlay.querySelectorAll('[data-story-close]').forEach(el => {
+      el.addEventListener('click', closeComposer);
+    });
+
+    const postBtn = overlay.querySelector('#zoqStoryComposerPost');
+    if (postBtn) postBtn.addEventListener('click', submitComposer);
+
+    if (input) {
+      input.addEventListener('input', () => {
+        if (counter) counter.textContent = input.value.length + ' / 180';
+      });
+    }
+
+    document.addEventListener('keydown', escHandler);
+    overlay.classList.add('active');
+    focusInput();
   }
 
   // Keyboard navigation for viewer
